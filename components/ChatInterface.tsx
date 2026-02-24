@@ -730,7 +730,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({ messages, setMessages }) 
                 
                 // Downsample to 16kHz
                 const pcm16 = downsampleBuffer(inputData, sysRate, 16000);
-                const base64Data = arrayBufferToBase64(pcm16.buffer);
+                const base64Data = arrayBufferToBase64(pcm16.buffer as ArrayBuffer);
                 
                 if (ws.readyState === WebSocket.OPEN) {
                     ws.send(JSON.stringify({
@@ -776,10 +776,10 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({ messages, setMessages }) 
                     currentOutputTranscription.current = '';
                 }
 
-                if (message.toolCall) {
-                    for (const call of message.toolCall.functionCalls) {
-                        if (call.name === 'render_diagram') {
-                            const code = call.args.mermaid_code as string;
+                if (message.toolCall?.functionCalls?.length) {
+                  for (const call of message.toolCall.functionCalls) {
+                    if (call.name === 'render_diagram' && call.args) {
+                      const code = call.args.mermaid_code as string;
                             setLiveDiagramCode(code); 
                             
                             if (ws.readyState === WebSocket.OPEN) {

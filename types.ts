@@ -4,6 +4,7 @@ export interface Message {
   text: string;
   timestamp: Date;
   isStreaming?: boolean;
+  parts?: any[];
 }
 
 export interface ChatSession {
